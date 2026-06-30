@@ -1,0 +1,3006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defence Mark Hotel — Luxury Stay in Lahore | Book Now</title>
+  <meta name="description" content="Experience Lahore's finest comfort at Defence Mark Hotel. Luxury rooms from Rs 5,220/night with free Wi-Fi, breakfast & cancellation. Located on Defence Boulevard, New Iqbal Park.">
+  <meta name="keywords" content="Defence Mark Hotel, Lahore hotel, luxury hotel Lahore, Defence Boulevard hotel, New Iqbal Park hotel, hotel booking Lahore">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════
+       CSS CUSTOM PROPERTIES
+       ═══════════════════════════════════════════ */
+    :root {
+      --bg-dark: #1A0F0A;
+      --primary: #2C1810;
+      --mid-tone: #8B6F47;
+      --gold: #D4A96A;
+      --cream: #F5F0E8;
+      --gold-glow: rgba(212, 169, 106, 0.25);
+      --gold-border: rgba(212, 169, 106, 0.4);
+      --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+       ═══════════════════════════════════════════ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.loading {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--cream);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    input, select, textarea {
+      font-family: var(--font-body);
+      outline: none;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-pad {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .section-title .title-accent {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 16px;
+      border-radius: 2px;
+    }
+
+    .section-title p {
+      color: var(--mid-tone);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Scroll-Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 1 — LOADING SCREEN
+       ═══════════════════════════════════════════ */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #loader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-name {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      color: var(--cream);
+      letter-spacing: 4px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .loader-name span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: letterIn 0.5s forwards;
+    }
+
+    @keyframes letterIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .loader-underline {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin-top: 16px;
+      animation: underlineSweep 1.2s 0.6s forwards;
+    }
+
+    @keyframes underlineSweep {
+      to {
+        width: 220px;
+      }
+    }
+
+    .loader-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--gold);
+      animation: progressFill 1.6s ease-in-out forwards;
+    }
+
+    @keyframes progressFill {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 2 — NAVBAR
+       ═══════════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all var(--transition);
+    }
+
+    #navbar.scrolled {
+      padding: 12px 0;
+      background: rgba(26, 15, 10, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 169, 106, 0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .nav-logo em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn-book-nav {
+      padding: 10px 28px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50px;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-book-nav:hover {
+      background: var(--gold);
+      color: var(--primary);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100vh;
+      background: var(--primary);
+      z-index: 1050;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transition: right 0.4s ease;
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .drawer-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.08);
+      border: 1px solid var(--gold-border);
+      color: var(--cream);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      z-index: 10;
+    }
+
+    .drawer-close-btn:hover {
+      background: rgba(212, 169, 106, 0.2);
+      color: var(--gold);
+      transform: rotate(90deg);
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--cream);
+      letter-spacing: 2px;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-drawer a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links, .btn-book-nav {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 3 — HERO
+       ═══════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-bg video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(26, 15, 10, 0.58);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border: 1px solid var(--gold-border);
+      border-radius: 50px;
+      margin-bottom: 28px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      background: rgba(44, 24, 16, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: var(--cream);
+      margin-bottom: 20px;
+      line-height: 1.15;
+    }
+
+    .hero-content h1 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(245, 240, 232, 0.75);
+      margin-bottom: 40px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      padding: 16px 40px;
+      background: var(--gold);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: none;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      background: var(--cream);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 169, 106, 0.3);
+    }
+
+    .btn-ghost {
+      padding: 16px 40px;
+      background: transparent;
+      color: var(--cream);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: 1.5px solid rgba(245, 240, 232, 0.4);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-arrow svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--gold);
+      opacity: 0.7;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-12px); }
+      60% { transform: translateX(-50%) translateY(-6px); }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 4 — ROOMS
+       ═══════════════════════════════════════════ */
+    #rooms {
+      background: var(--bg-dark);
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .room-card {
+      background: var(--primary);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(139, 111, 71, 0.15);
+      transition: all var(--transition);
+    }
+
+    .room-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-border);
+      box-shadow: 0 12px 40px rgba(212, 169, 106, 0.12);
+    }
+
+    .room-card.hidden-card {
+      display: none;
+    }
+
+    .room-card.hidden-card.show {
+      display: block;
+    }
+
+    .room-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .room-info {
+      padding: 24px;
+    }
+
+    .room-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--cream);
+    }
+
+    .room-guests {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--mid-tone);
+      margin-bottom: 14px;
+    }
+
+    .room-guests svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--mid-tone);
+      fill: none;
+    }
+
+    .room-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .amenity-chip {
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 50px;
+      background: rgba(212, 169, 106, 0.08);
+    }
+
+    .room-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .room-price {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    .room-price small {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--mid-tone);
+      font-weight: 400;
+    }
+
+    .btn-room-book {
+      padding: 10px 22px;
+      background: var(--gold);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: none;
+      transition: all var(--transition);
+    }
+
+    .btn-room-book:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .show-all-wrap {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .btn-show-all {
+      padding: 14px 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-show-all:hover {
+      background: var(--gold);
+      color: var(--primary);
+    }
+
+    @media (max-width: 1024px) {
+      .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .rooms-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 5 — BOOKING MODAL
+       ═══════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(26, 15, 10, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition);
+      padding: 24px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-panel {
+      background: var(--primary);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: scale(0.9) translateY(20px);
+      transition: transform var(--transition);
+    }
+
+    .modal-overlay.active .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.08);
+      border: none;
+      color: var(--cream);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .modal-close:hover {
+      background: rgba(245, 240, 232, 0.15);
+    }
+
+    .modal-panel h2 {
+      font-size: 1.8rem;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .modal-panel .modal-sub {
+      color: var(--mid-tone);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--mid-tone);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      background: rgba(245, 240, 232, 0.06);
+      border: 1px solid rgba(139, 111, 71, 0.25);
+      border-radius: var(--radius-sm);
+      color: var(--cream);
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238B6F47' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    .form-group select option {
+      background: var(--primary);
+      color: var(--cream);
+    }
+
+    /* Guest Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid rgba(139, 111, 71, 0.25);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: rgba(245, 240, 232, 0.06);
+    }
+
+    .stepper button {
+      width: 44px;
+      height: 44px;
+      background: rgba(245, 240, 232, 0.04);
+      border: none;
+      color: var(--gold);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .stepper button:hover {
+      background: rgba(212, 169, 106, 0.15);
+    }
+
+    .stepper .stepper-val {
+      flex: 1;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--cream);
+      min-width: 40px;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      padding: 16px;
+      margin-top: 24px;
+      background: var(--gold);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-confirm:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+      .modal-panel { padding: 28px 20px; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: -20px;
+      left: 50%;
+      transform: translate(-50%, -150%);
+      opacity: 0;
+      visibility: hidden;
+      background: var(--primary);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 20px 28px;
+      z-index: 6000;
+      max-width: 480px;
+      width: 90%;
+      transition: all 0.5s ease;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      top: 24px;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .toast p {
+      font-size: 0.95rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .toast a {
+      color: #25D366;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 6 — ABOUT
+       ═══════════════════════════════════════════ */
+    #about {
+      background: var(--primary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+      padding: 20px;
+    }
+
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 80px;
+      height: 80px;
+      border-top: 3px solid var(--gold);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px 0 0 0;
+    }
+
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      border-bottom: 3px solid var(--gold);
+      border-right: 3px solid var(--gold);
+      border-radius: 0 0 4px 0;
+    }
+
+    .about-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+
+    .about-text p {
+      color: rgba(245, 240, 232, 0.7);
+      font-size: 1rem;
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .stat-badge {
+      text-align: center;
+      padding: 20px 12px;
+      background: rgba(245, 240, 232, 0.04);
+      border: 1px solid rgba(139, 111, 71, 0.15);
+      border-radius: var(--radius-sm);
+    }
+
+    .stat-badge .stat-val {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-badge .stat-label {
+      font-size: 0.75rem;
+      color: var(--mid-tone);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-stats { grid-template-columns: repeat(2, 1fr); }
+      .about-img { height: 320px; }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 7 — REVIEWS
+       ═══════════════════════════════════════════ */
+    #reviews {
+      background: var(--bg-dark);
+    }
+
+    .reviews-summary {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto 48px;
+      padding: 32px;
+      background: var(--primary);
+      border-radius: var(--radius);
+      border: 1px solid rgba(139, 111, 71, 0.15);
+    }
+
+    .reviews-big-score {
+      text-align: center;
+    }
+
+    .reviews-big-score .score {
+      font-family: var(--font-heading);
+      font-size: 3.4rem;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .reviews-big-score .stars {
+      color: #FBBF24;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin: 6px 0;
+    }
+
+    .reviews-big-score .count {
+      font-size: 0.85rem;
+      color: var(--mid-tone);
+    }
+
+    .reviews-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .bar-row .bar-label {
+      width: 28px;
+      color: var(--mid-tone);
+      text-align: right;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(245, 240, 232, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+
+    .bar-row .bar-pct {
+      width: 36px;
+      color: var(--mid-tone);
+      font-size: 0.78rem;
+    }
+
+    .reviews-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--primary);
+      border: 1px solid rgba(139, 111, 71, 0.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color var(--transition);
+    }
+
+    .review-card:hover {
+      border-color: var(--gold-border);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .review-meta .review-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+
+    .review-meta .review-date {
+      font-size: 0.78rem;
+      color: var(--mid-tone);
+    }
+
+    .review-stars {
+      color: #FBBF24;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      font-size: 0.9rem;
+      color: rgba(245, 240, 232, 0.75);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 1024px) {
+      .reviews-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .reviews-cards {
+        grid-template-columns: 1fr;
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 12px;
+      }
+      .review-card {
+        min-width: 300px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+      }
+      .reviews-summary {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 8 — GALLERY
+       ═══════════════════════════════════════════ */
+    #gallery {
+      background: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 15, 10, 0);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      transition: background var(--transition);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: rgba(26, 15, 10, 0.5);
+    }
+
+    .gallery-item .gallery-label {
+      color: var(--cream);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all var(--transition);
+    }
+
+    .gallery-item:hover .gallery-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-item.span-2 {
+      grid-column: span 2;
+    }
+
+    .gallery-item.tall {
+      grid-row: span 2;
+    }
+
+    .gallery-item:nth-child(1) { height: 280px; }
+    .gallery-item:nth-child(2) { height: 280px; }
+    .gallery-item:nth-child(3) { height: 576px; }
+    .gallery-item:nth-child(4) { height: 280px; }
+    .gallery-item:nth-child(5) { height: 280px; }
+    .gallery-item:nth-child(6) { height: 280px; }
+    .gallery-item:nth-child(7) { height: 280px; }
+
+    /* Play button overlay for video placeholder */
+    .gallery-item.video-item .gallery-overlay {
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-btn-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(212, 169, 106, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .gallery-item.video-item:hover .play-btn-circle {
+      background: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .play-btn-circle svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary);
+      margin-left: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-item.span-2 { grid-column: span 1; }
+      .gallery-item.tall { grid-row: span 1; }
+      .gallery-item { height: 220px !important; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 15, 10, 0.95);
+      z-index: 7000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition);
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.1);
+      border: none;
+      color: var(--cream);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .lightbox-close:hover {
+      background: rgba(245, 240, 232, 0.2);
+    }
+
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.1);
+      border: none;
+      color: var(--cream);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .lightbox-arrow:hover {
+      background: rgba(212, 169, 106, 0.3);
+    }
+
+    .lightbox-prev { left: 24px; }
+    .lightbox-next { right: 24px; }
+
+    /* ═══════════════════════════════════════════
+       SECTION 9 — FAQ
+       ═══════════════════════════════════════════ */
+    #faq {
+      background: var(--bg-dark);
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(139, 111, 71, 0.15);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 22px 0;
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 1.05rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color var(--transition);
+      border-left: 3px solid transparent;
+      padding-left: 16px;
+    }
+
+    .faq-item.open .faq-question {
+      border-left-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .faq-question:hover {
+      color: var(--gold);
+    }
+
+    .faq-icon {
+      font-size: 1.4rem;
+      color: var(--mid-tone);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: var(--gold);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition), padding var(--transition);
+    }
+
+    .faq-answer-inner {
+      padding: 0 16px 22px 16px;
+      color: rgba(245, 240, 232, 0.7);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 10 — MAP / FIND US
+       ═══════════════════════════════════════════ */
+    #contact {
+      background: var(--primary);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .contact-detail svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-detail span,
+    .contact-detail a {
+      font-size: 0.95rem;
+      color: rgba(245, 240, 232, 0.8);
+    }
+
+    .contact-detail a:hover {
+      color: var(--gold);
+    }
+
+    .landmarks h3 {
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .landmark-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(245, 240, 232, 0.04);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      border: 1px solid rgba(139, 111, 71, 0.1);
+      transition: border-color var(--transition);
+    }
+
+    .landmark-card:hover {
+      border-color: var(--gold-border);
+    }
+
+    .landmark-emoji {
+      font-size: 1.5rem;
+    }
+
+    .landmark-name {
+      flex: 1;
+      font-size: 0.95rem;
+      color: var(--cream);
+    }
+
+    .landmark-time {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .map-wrap {
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(139, 111, 71, 0.2);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION 11 — FOOTER
+       ═══════════════════════════════════════════ */
+    #footer {
+      background: var(--primary);
+      border-top: 1px solid var(--gold-border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.5fr;
+      gap: 48px;
+      padding: 60px 0 40px;
+    }
+
+    .footer-brand .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand .footer-logo em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .footer-brand .footer-tagline {
+      color: var(--mid-tone);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--mid-tone);
+      font-size: 0.9rem;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-contact p {
+      color: var(--mid-tone);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.06);
+      border: 1px solid rgba(139, 111, 71, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .social-icon:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .social-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--cream);
+      transition: fill var(--transition);
+    }
+
+    .social-icon:hover svg {
+      fill: var(--primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 24px 0;
+      border-top: 1px solid rgba(139, 111, 71, 0.15);
+      font-size: 0.82rem;
+      color: var(--mid-tone);
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* ═══════════════════════════════════════════
+       FLOATING — WHATSAPP (bottom-right)
+       ═══════════════════════════════════════════ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 900;
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .whatsapp-float.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .whatsapp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+      position: relative;
+    }
+
+    .whatsapp-float a::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      opacity: 0.5;
+      animation: pulse-ring 2s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: white;
+    }
+
+    .whatsapp-tooltip {
+      position: absolute;
+      right: 72px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary);
+      color: var(--cream);
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+      border: 1px solid var(--gold-border);
+    }
+
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+    }
+
+    /* ═══════════════════════════════════════════
+       FLOATING — AI CHATBOT (bottom-left)
+       ═══════════════════════════════════════════ */
+    .ai-float {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 900;
+    }
+
+    .ai-badge {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--gold-border);
+    }
+
+    .ai-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .ai-btn:hover {
+      background: rgba(212, 169, 106, 0.15);
+      transform: scale(1.05);
+    }
+
+    .ai-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--gold);
+    }
+
+    /* Chat Widget */
+    .chat-widget {
+      position: fixed;
+      bottom: 96px;
+      left: 24px;
+      width: 360px;
+      height: 480px;
+      background: var(--primary);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 950;
+      box-shadow: 0 12px 60px rgba(0,0,0,0.5);
+      transform: translateY(20px) scale(0.95);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.35s ease;
+    }
+
+    .chat-widget.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(26, 15, 10, 0.6);
+      border-bottom: 1px solid rgba(139, 111, 71, 0.15);
+    }
+
+    .chat-header-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(212, 169, 106, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-header-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--gold);
+    }
+
+    .chat-header-text {
+      flex: 1;
+    }
+
+    .chat-header-text h4 {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .chat-header-text span {
+      font-size: 0.72rem;
+      color: #4ADE80;
+    }
+
+    .chat-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.06);
+      border: none;
+      color: var(--cream);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .chat-close-btn:hover {
+      background: rgba(245, 240, 232, 0.12);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: var(--mid-tone);
+      border-radius: 2px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(245, 240, 232, 0.08);
+      color: var(--cream);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--gold);
+      color: var(--primary);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .msg.user a {
+      color: var(--primary);
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+      padding: 14px 16px;
+      border-top: 1px solid rgba(139, 111, 71, 0.15);
+      background: rgba(26, 15, 10, 0.4);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px 14px;
+      background: rgba(245, 240, 232, 0.06);
+      border: 1px solid rgba(139, 111, 71, 0.2);
+      border-radius: 50px;
+      color: var(--cream);
+      font-size: 0.88rem;
+    }
+
+    .chat-input-area input::placeholder {
+      color: var(--mid-tone);
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--gold);
+    }
+
+    .chat-send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .chat-send-btn:hover {
+      background: var(--cream);
+    }
+
+    .chat-send-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--primary);
+    }
+
+    @media (max-width: 480px) {
+      .chat-widget {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        bottom: 90px;
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body class="loading">
+
+  <!-- ════════════════════════════════════════
+       LOADING SCREEN
+       ════════════════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-name" id="loaderName"></div>
+    <div class="loader-underline"></div>
+    <div class="loader-progress"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       NAVBAR
+       ════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Defence <em>Mark</em></a>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn-book-nav" onclick="openModal()">Book Now</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="drawer-close-btn" onclick="closeDrawer()" aria-label="Close menu">✕</button>
+    <a href="#hero" onclick="closeDrawer()">Home</a>
+    <a href="#rooms" onclick="closeDrawer()">Rooms</a>
+    <a href="#about" onclick="closeDrawer()">About</a>
+    <a href="#gallery" onclick="closeDrawer()">Gallery</a>
+    <a href="#reviews" onclick="closeDrawer()">Reviews</a>
+    <a href="#contact" onclick="closeDrawer()">Contact</a>
+    <button class="btn-gold" onclick="closeDrawer(); openModal();" style="margin-top:12px">Book Now</button>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       HERO
+       ════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg" id="heroBg">
+      <video autoplay muted loop playsinline>
+        <source src="video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">★ 4.2 Rating · 98 Google Reviews</div>
+      <h1>Experience Lahore's <em>Finest</em> Comfort</h1>
+      <p class="hero-sub">Where Heritage Meets Hospitality — New Iqbal Park, Defence Boulevard</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="openModal()">Book Now</button>
+        <a href="#rooms" class="btn-ghost">Explore Rooms</a>
+      </div>
+    </div>
+    <a href="#rooms" class="scroll-arrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </a>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       ROOMS
+       ════════════════════════════════════════ -->
+  <section id="rooms" class="section-pad">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="title-accent"></div>
+        <h2>Our Rooms & Suites</h2>
+        <p>Thoughtfully designed spaces for rest, work, and everything in between</p>
+      </div>
+      <div class="rooms-grid" id="roomsGrid">
+        <!-- Cards injected by JS -->
+      </div>
+      <div class="show-all-wrap" id="showAllWrap">
+        <button class="btn-show-all" id="btnShowAll" onclick="showAllRooms()">Show All Rooms ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       BOOKING MODAL
+       ════════════════════════════════════════ -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2>Reserve Your Stay</h2>
+      <p class="modal-sub">Complete the form and we'll confirm within 1 hour</p>
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="bkName" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="bkPhone" placeholder="03XX-XXXXXXX" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="bkEmail" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <div class="stepper">
+              <button type="button" onclick="stepGuests(-1)">−</button>
+              <span class="stepper-val" id="guestCount">2</span>
+              <button type="button" onclick="stepGuests(1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" id="bkCheckin" required>
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" id="bkCheckout" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Room Type</label>
+            <select id="bkRoomType">
+              <option value="">Select a room</option>
+              <option>Double Room — Rs 5,220/night</option>
+              <option>Comfort Triple Room — Rs 6,960/night</option>
+              <option>Deluxe Twin Room — Rs 5,800/night</option>
+              <option>Executive Suite — Rs 8,500/night</option>
+              <option>Premium King Room — Rs 7,400/night</option>
+              <option>Family Room — Rs 9,200/night</option>
+              <option>Standard Single Room — Rs 4,200/night</option>
+              <option>Business Suite — Rs 10,500/night</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Bed Preference</label>
+            <select id="bkBed">
+              <option>Double</option>
+              <option>Twin</option>
+              <option>King</option>
+              <option>Single</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full" style="margin-bottom:0">
+          <label>Special Requests (optional)</label>
+          <textarea id="bkRequests" placeholder="Any special requirements…"></textarea>
+        </div>
+        <button type="submit" class="btn-confirm">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="bookingToast">
+    <p>✅ Booking Request Sent! We'll contact you on your number within 1 hour.</p>
+    <a href="https://wa.me/923001116887" target="_blank" rel="noopener">Confirm instantly on WhatsApp →</a>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       ABOUT
+       ════════════════════════════════════════ -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal-left">
+          <img class="about-img" src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&q=80" alt="Defence Mark Hotel Lobby" loading="lazy">
+        </div>
+        <div class="about-text reveal-right">
+          <div class="title-accent" style="margin:0 0 16px 0"></div>
+          <h2>Welcome to Defence Mark Hotel</h2>
+          <p>Nestled in the heart of New Iqbal Park along Defence Boulevard, Defence Mark Hotel is a haven of warmth and refined hospitality. Since 2010, we have been welcoming travellers from across Pakistan and the world with genuine Lahori warmth and modern comfort.</p>
+          <p>Every detail — from the handpicked linens to our complimentary breakfast spread featuring local and continental flavours — is designed to make your stay feel effortless. Our staff takes pride in remembering names, not just room numbers.</p>
+          <p>Whether you're visiting for business, family celebrations, or exploring Lahore's rich Mughal heritage, Defence Mark Hotel offers a retreat where tradition meets contemporary style. Come as a guest, leave as family.</p>
+          <div class="about-stats">
+            <div class="stat-badge">
+              <span class="stat-val">2010</span>
+              <span class="stat-label">Established</span>
+            </div>
+            <div class="stat-badge">
+              <span class="stat-val">45</span>
+              <span class="stat-label">Rooms</span>
+            </div>
+            <div class="stat-badge">
+              <span class="stat-val">4.2★</span>
+              <span class="stat-label">Rating</span>
+            </div>
+            <div class="stat-badge">
+              <span class="stat-val">Lahore</span>
+              <span class="stat-label">Pakistan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       REVIEWS
+       ════════════════════════════════════════ -->
+  <section id="reviews" class="section-pad">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="title-accent"></div>
+        <h2>Guest Reviews</h2>
+        <p>What our guests say about their experience</p>
+      </div>
+
+      <div class="reviews-summary reveal">
+        <div class="reviews-big-score">
+          <div class="score">4.2</div>
+          <div class="stars">★★★★☆</div>
+          <div class="count">98 reviews</div>
+        </div>
+        <div class="reviews-bars">
+          <div class="bar-row">
+            <span class="bar-label">5★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:52%"></div></div>
+            <span class="bar-pct">52%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">4★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:31%"></div></div>
+            <span class="bar-pct">31%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">3★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:10%"></div></div>
+            <span class="bar-pct">10%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">2★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div>
+            <span class="bar-pct">4%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">1★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:3%"></div></div>
+            <span class="bar-pct">3%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-cards">
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#4A90D9">U</div>
+            <div class="review-meta">
+              <div class="review-name">Usman Tariq</div>
+              <div class="review-date">2 weeks ago</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">The breakfast spread was exceptional — fresh parathas, omelettes made to order, and the chai was perfect. Staff greeted us by name from day two. Highly recommend for anyone visiting Lahore.</p>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#E85D75">S</div>
+            <div class="review-meta">
+              <div class="review-name">Sara Malik</div>
+              <div class="review-date">1 month ago</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Cleanest hotel I've stayed at in this price range. The rooms are well-maintained, linens are crisp, and the bathroom was spotless. Great value for the location near Defence.</p>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#6B8E23">A</div>
+            <div class="review-meta">
+              <div class="review-name">Ahmed Raza</div>
+              <div class="review-date">3 weeks ago</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">Convenient location on Defence Boulevard with easy access to the main city attractions. The staff was incredibly helpful with arranging transport. Wi-Fi worked great for my video calls.</p>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#9B59B6">H</div>
+            <div class="review-meta">
+              <div class="review-name">Hina Butt</div>
+              <div class="review-date">1 month ago</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Stayed here with my family for a wedding. The Family Room was spacious and comfortable. The front desk helped us with extra pillows and a baby cot without any hassle. Truly warm hospitality!</p>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#E67E22">B</div>
+            <div class="review-meta">
+              <div class="review-name">Bilal Chaudhry</div>
+              <div class="review-date">2 months ago</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">Best budget-luxury option in Lahore. The room was modern, breakfast was included, and the cancelation policy gave me peace of mind. Will definitely return on my next business trip.</p>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-header">
+            <div class="review-avatar" style="background:#1ABC9C">N</div>
+            <div class="review-meta">
+              <div class="review-name">Nadia Siddiqui</div>
+              <div class="review-date">3 weeks ago</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">The location is perfect — close to Fortress Stadium for shopping and dining. Room service was prompt and the staff went out of their way to accommodate our late check-in. Very pleasant stay overall.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       GALLERY
+       ════════════════════════════════════════ -->
+  <section id="gallery" class="section-pad">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="title-accent"></div>
+        <h2>Our Story in Frames</h2>
+        <p>A visual journey through Defence Mark Hotel</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item span-2 reveal" data-gallery="0">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900&q=80" alt="Hotel Exterior" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-label">Hotel Exterior</span></div>
+        </div>
+        <div class="gallery-item tall reveal" data-gallery="1">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Deluxe Room" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-label">Deluxe Room</span></div>
+        </div>
+        <div class="gallery-item reveal" data-gallery="2">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Breakfast Buffet" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-label">Dining</span></div>
+        </div>
+        <div class="gallery-item span-2 reveal" data-gallery="3">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=80" alt="Lobby & Reception" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-label">Lobby & Reception</span></div>
+        </div>
+        <div class="gallery-item video-item reveal" data-gallery="4">
+          <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600&q=80" alt="Hotel Corridor" loading="lazy">
+          <div class="gallery-overlay">
+            <div class="play-btn-circle">
+              <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-gallery="5">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="City View" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-label">Views</span></div>
+        </div>
+        <div class="gallery-item reveal" data-gallery="6">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="Garden Area" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-label">Garden</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-arrow lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+    <img id="lightboxImg" src="" alt="Gallery Image">
+    <button class="lightbox-arrow lightbox-next" onclick="navigateLightbox(1)">›</button>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       FAQ
+       ════════════════════════════════════════ -->
+  <section id="faq" class="section-pad">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="title-accent"></div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know before your stay</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What are the check-in and check-out times?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Check-in is at 2:00 PM and check-out is at 12:00 PM (noon). Early check-in and late check-out may be available upon request, subject to availability. Please contact the front desk in advance to arrange.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is breakfast included in the room price?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes! A complimentary full breakfast is included with every room booking. Our breakfast features both Pakistani favourites (parathas, halwa puri, omelettes) and continental options (toast, cereals, fresh fruit, juice), served daily from 7:00 AM to 10:30 AM.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What is the free cancellation policy?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">We offer free cancellation on all standard bookings up to 24 hours before your check-in date. Cancellations made within 24 hours of check-in may be subject to a one-night charge. Special event bookings may have different terms — please check at the time of booking.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is parking available at the hotel?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes, complimentary on-site parking is available for all hotel guests. We have space for both cars and larger vehicles. Valet assistance can be arranged upon request at the front desk.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How fast is the Wi-Fi?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">We provide complimentary high-speed Wi-Fi throughout the hotel, including all guest rooms, the lobby, and common areas. Our connection is suitable for video conferencing, streaming, and remote work. No login or password required — just connect and go.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What attractions are nearby?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Defence Mark Hotel is ideally located near several iconic Lahore landmarks. Fortress Stadium is 18 minutes away, Gulshan-e-Iqbal Park is 23 minutes, Lahore Zoo is 26 minutes, and the historic Badshahi Mosque and Lahore Fort are within 35–40 minutes by car. Our front desk can arrange transportation to any destination.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What payment methods do you accept?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">We accept cash (PKR), all major credit and debit cards (Visa, Mastercard), JazzCash, EasyPaisa, and bank transfers. Payment is collected at check-in. For corporate bookings, invoicing can be arranged in advance.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is room service available 24/7?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes, our in-room dining service is available around the clock. A curated menu of hot meals, snacks, beverages, and desserts can be ordered by calling the front desk. Late-night options include sandwiches, biryani, and fresh chai.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can I request an early check-in?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Early check-in is available subject to room availability. We recommend contacting us at least 24 hours before arrival via WhatsApp or phone. If your room is ready, we'll be happy to accommodate you at no extra charge.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is the hotel family-friendly?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Absolutely! We warmly welcome families with children of all ages. Baby cots and extra bedding are available on request at no extra charge. Our Family Rooms are spacious enough for up to 4 guests. We also offer child-friendly breakfast options and a safe, secure environment throughout the property.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       CONTACT / MAP
+       ════════════════════════════════════════ -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="title-accent"></div>
+        <h2>Find Us</h2>
+        <p>Conveniently located on Defence Boulevard, Lahore</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal-left">
+          <h3>Get In Touch</h3>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <a href="https://maps.google.com/?q=Defence+Mark+Hotel+New+Iqbal+Park+Lahore" target="_blank" rel="noopener">House #474/2, Park Lane, Main Defence Boulevard,<br>New Iqbal Park, Lahore 54800</a>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:03001116887">0300-1116887</a>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@defencemarkhotel.com">info@defencemarkhotel.com</a>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Front Desk: Open 24/7</span>
+          </div>
+        </div>
+        <div class="landmarks reveal-right">
+          <h3>Nearby Landmarks</h3>
+          <div class="landmark-card">
+            <span class="landmark-emoji">🕌</span>
+            <span class="landmark-name">Badshahi Mosque</span>
+            <span class="landmark-time">38 min</span>
+          </div>
+          <div class="landmark-card">
+            <span class="landmark-emoji">🏰</span>
+            <span class="landmark-name">Lahore Fort</span>
+            <span class="landmark-time">36 min</span>
+          </div>
+          <div class="landmark-card">
+            <span class="landmark-emoji">🦁</span>
+            <span class="landmark-name">Lahore Zoo</span>
+            <span class="landmark-time">26 min</span>
+          </div>
+          <div class="landmark-card">
+            <span class="landmark-emoji">🏟️</span>
+            <span class="landmark-name">Fortress Stadium</span>
+            <span class="landmark-time">18 min</span>
+          </div>
+          <div class="landmark-card">
+            <span class="landmark-emoji">🌿</span>
+            <span class="landmark-name">Gulshan-e-Iqbal Park</span>
+            <span class="landmark-time">23 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.5!2d74.3!3d31.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMwJzAwLjAiTiA3NMKwMTgnMDAuMCJF!5e0!3m2!1sen!2spk!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Defence Mark Hotel Location"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Defence <em>Mark</em> Hotel</div>
+          <p class="footer-tagline">Comfort Redefined in the Heart of Lahore. Experience warm Pakistani hospitality with modern luxury amenities on Defence Boulevard.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <p>House #474/2, Park Lane, Main Defence Boulevard, New Iqbal Park, Lahore 54800</p>
+          <p>Phone: <a href="tel:03001116887">0300-1116887</a></p>
+          <p>Email: <a href="mailto:info@defencemarkhotel.com">info@defencemarkhotel.com</a></p>
+          <p>Front Desk: Open 24/7</p>
+        </div>
+      </div>
+      <div class="footer-social">
+        <!-- Facebook -->
+        <a href="#" class="social-icon" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+        </a>
+        <!-- TripAdvisor -->
+        <a href="#" class="social-icon" aria-label="TripAdvisor">
+          <svg viewBox="0 0 24 24"><circle cx="6.5" cy="13.5" r="2" fill="currentColor"/><circle cx="17.5" cy="13.5" r="2" fill="currentColor"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/923001116887" class="social-icon" aria-label="WhatsApp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Defence Mark Hotel. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+       FLOATING — WHATSAPP
+       ════════════════════════════════════════ -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/923001116887" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    </a>
+    <span class="whatsapp-tooltip">Chat with us</span>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       FLOATING — AI CHATBOT
+       ════════════════════════════════════════ -->
+  <div class="ai-float">
+    <span class="ai-badge">Defence Mark AI</span>
+    <button class="ai-btn" id="aiToggle" onclick="toggleChat()" aria-label="Open AI Chat">
+      <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7v1h1a1 1 0 110 2h-1v1a7 7 0 01-7 7h-4a7 7 0 01-7-7v-1H1a1 1 0 110-2h1v-1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2zm-4 12a2 2 0 100 4 2 2 0 000-4zm8 0a2 2 0 100 4 2 2 0 000-4zm-4-5a5 5 0 00-5 5v3a5 5 0 005 5h4a5 5 0 005-5v-3a5 5 0 00-5-5h-4z"/></svg>
+    </button>
+  </div>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+      <div class="chat-header-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7v1h1a1 1 0 110 2h-1v1a7 7 0 01-7 7h-4a7 7 0 01-7-7v-1H1a1 1 0 110-2h1v-1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/></svg>
+      </div>
+      <div class="chat-header-text">
+        <h4>Defence Mark AI</h4>
+        <span>● Online</span>
+      </div>
+      <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <!-- Messages inserted by JS -->
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask about rooms, prices…" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send-btn" onclick="sendChat()">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       JAVASCRIPT
+       ════════════════════════════════════════ -->
+  <script>
+    /* ─── DATA ─── */
+    const ROOMS = [
+      { name: 'Double Room', beds: '1 double bed', guests: 2, price: 5220, img: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80' },
+      { name: 'Comfort Triple Room', beds: '3 single beds', guests: 3, price: 6960, img: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80' },
+      { name: 'Deluxe Twin Room', beds: '2 single beds', guests: 2, price: 5800, img: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80' },
+      { name: 'Executive Suite', beds: '1 king bed', guests: 2, price: 8500, img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80' },
+      { name: 'Premium King Room', beds: '1 king bed', guests: 2, price: 7400, img: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?w=600&q=80' },
+      { name: 'Family Room', beds: '2 double beds', guests: 4, price: 9200, img: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600&q=80' },
+      { name: 'Standard Single Room', beds: '1 single bed', guests: 1, price: 4200, img: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80' },
+      { name: 'Business Suite', beds: '1 king bed + lounge', guests: 2, price: 10500, img: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600&q=80' },
+    ];
+
+    const GALLERY_IMGS = [
+      'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&q=85',
+      'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900&q=85',
+      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=85',
+      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=85',
+      'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=900&q=85',
+      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900&q=85',
+      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900&q=85',
+    ];
+
+    let currentLightbox = 0;
+    let guestCount = 2;
+
+    /* ─── LOADER ─── */
+    (function initLoader() {
+      const name = 'DEFENCE MARK HOTEL';
+      const container = document.getElementById('loaderName');
+      name.split('').forEach((char, i) => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.style.animationDelay = `${i * 0.05}s`;
+        container.appendChild(span);
+      });
+
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('fade-out');
+        document.body.classList.remove('loading');
+      }, 1600);
+    })();
+
+    /* ─── NAVBAR SCROLL ─── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ─── HAMBURGER ─── */
+    const hamburger = document.getElementById('hamburger');
+    const drawer = document.getElementById('mobileDrawer');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      drawer.classList.toggle('open');
+      document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+    });
+
+    function closeDrawer() {
+      hamburger.classList.remove('active');
+      drawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ─── PARALLAX ─── */
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroBg.style.transform = `translateY(${y * 0.3}px) scale(${1 + y * 0.0001})`;
+      }
+    });
+
+    /* ─── ROOMS RENDER ─── */
+    const roomsGrid = document.getElementById('roomsGrid');
+    ROOMS.forEach((room, i) => {
+      const guestIcons = Array(room.guests).fill(`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`).join('');
+      const card = document.createElement('div');
+      card.className = `room-card reveal${i >= 6 ? ' hidden-card' : ''}`;
+      card.innerHTML = `
+        <img class="room-img" src="${room.img}" alt="${room.name}" loading="lazy">
+        <div class="room-info">
+          <h3>${room.name}</h3>
+          <div class="room-guests">${guestIcons} <span>${room.guests} Guest${room.guests > 1 ? 's' : ''} · ${room.beds}</span></div>
+          <div class="room-amenities">
+            <span class="amenity-chip">Wi-Fi</span>
+            <span class="amenity-chip">Breakfast</span>
+            <span class="amenity-chip">AC</span>
+            <span class="amenity-chip">TV</span>
+          </div>
+          <div class="room-bottom">
+            <div class="room-price">Rs ${room.price.toLocaleString()} <small>/night</small></div>
+            <button class="btn-room-book" onclick="openModal('${room.name} — Rs ${room.price.toLocaleString()}/night')">Book Now</button>
+          </div>
+        </div>`;
+      roomsGrid.appendChild(card);
+    });
+
+    function showAllRooms() {
+      document.querySelectorAll('.hidden-card').forEach(c => c.classList.add('show'));
+      document.getElementById('showAllWrap').style.display = 'none';
+      initReveal(); // re-observe new cards
+    }
+
+    /* ─── BOOKING MODAL ─── */
+    const modal = document.getElementById('bookingModal');
+    function openModal(roomType) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (roomType) {
+        const sel = document.getElementById('bkRoomType');
+        for (let o of sel.options) {
+          if (o.text === roomType) { sel.value = o.value; break; }
+        }
+      }
+      // Set min date to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('bkCheckin').min = today;
+      document.getElementById('bkCheckout').min = today;
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function stepGuests(delta) {
+      guestCount = Math.min(10, Math.max(1, guestCount + delta));
+      document.getElementById('guestCount').textContent = guestCount;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      closeModal();
+      const toast = document.getElementById('bookingToast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 6000);
+      document.getElementById('bookingForm').reset();
+      guestCount = 2;
+      document.getElementById('guestCount').textContent = 2;
+    }
+
+    /* ─── GALLERY LIGHTBOX ─── */
+    document.querySelectorAll('.gallery-item[data-gallery]').forEach(item => {
+      item.addEventListener('click', () => {
+        currentLightbox = parseInt(item.dataset.gallery);
+        showLightbox();
+      });
+    });
+
+    function showLightbox() {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightboxImg').src = GALLERY_IMGS[currentLightbox];
+      lb.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(dir) {
+      currentLightbox = (currentLightbox + dir + GALLERY_IMGS.length) % GALLERY_IMGS.length;
+      document.getElementById('lightboxImg').src = GALLERY_IMGS[currentLightbox];
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+
+    /* ─── FAQ ACCORDION ─── */
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(fi => {
+        fi.classList.remove('open');
+        fi.querySelector('.faq-answer').style.maxHeight = '0';
+      });
+
+      if (!wasOpen) {
+        item.classList.add('open');
+        const answer = item.querySelector('.faq-answer');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    setTimeout(() => {
+      document.getElementById('whatsappFloat').classList.add('visible');
+    }, 800);
+
+    /* ─── AI CHATBOT ─── */
+    const chatWidget = document.getElementById('chatWidget');
+    const chatMessages = document.getElementById('chatMessages');
+    let chatOpen = false;
+    let chatInitialized = false;
+
+    function toggleChat() {
+      chatOpen = !chatOpen;
+      chatWidget.classList.toggle('open', chatOpen);
+      if (chatOpen && !chatInitialized) {
+        chatInitialized = true;
+        addBotMsg("Assalamu Alaikum! 👋 I'm Defence Mark AI. Ask me about rooms, prices, amenities, or let me help you book your stay!");
+      }
+    }
+
+    function addBotMsg(text) {
+      const div = document.createElement('div');
+      div.className = 'msg bot';
+      div.innerHTML = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addUserMsg(text) {
+      const div = document.createElement('div');
+      div.className = 'msg user';
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      addUserMsg(text);
+      input.value = '';
+
+      setTimeout(() => {
+        const reply = getBotReply(text.toLowerCase());
+        addBotMsg(reply);
+      }, 500);
+    }
+
+    function getBotReply(msg) {
+      if (/room|rooms|suite/.test(msg)) {
+        let list = ROOMS.map(r => `• ${r.name} — Rs ${r.price.toLocaleString()}/night (${r.guests} guest${r.guests > 1 ? 's' : ''})`).join('<br>');
+        return `Here are our rooms:<br>${list}<br><br>Would you like to book one? 🏨`;
+      }
+      if (/price|rate|cost|tariff|charges|kitna/.test(msg)) {
+        return 'Rooms start from Rs 5,220/night.<br><br>• Double Room — Rs 5,220<br>• Triple — Rs 6,960<br>• Deluxe Twin — Rs 5,800<br>• Executive Suite — Rs 8,500<br>• Premium King — Rs 7,400<br>• Family Room — Rs 9,200<br>• Single — Rs 4,200<br>• Business Suite — Rs 10,500';
+      }
+      if (/breakfast|nashta/.test(msg)) {
+        return 'Yes! Free breakfast is included with all rooms. 🍳 We serve both Pakistani and continental options from 7:00 AM to 10:30 AM.';
+      }
+      if (/wifi|wi-fi|internet/.test(msg)) {
+        return 'Complimentary high-speed Wi-Fi is available in all rooms and common areas. No password required — just connect and go! 📶';
+      }
+      if (/cancel|refund/.test(msg)) {
+        return 'We offer free cancellation on all standard bookings up to 24 hours before check-in. ✅';
+      }
+      if (/location|address|kahan|where/.test(msg)) {
+        return '📍 House #474/2, Park Lane, Main Defence Boulevard, New Iqbal Park, Lahore 54800.<br><br><a href="https://maps.google.com/?q=Defence+Mark+Hotel+New+Iqbal+Park+Lahore" target="_blank">Open in Google Maps →</a>';
+      }
+      if (/phone|contact|call|number/.test(msg)) {
+        return '📞 Call us anytime: <a href="tel:03001116887">0300-1116887</a><br>Our front desk is open 24/7!';
+      }
+      if (/whatsapp/.test(msg)) {
+        return '💬 Chat with us on WhatsApp: <a href="https://wa.me/923001116887" target="_blank">wa.me/923001116887</a>';
+      }
+      if (/book|reserve|booking/.test(msg)) {
+        setTimeout(() => {
+          toggleChat();
+          openModal();
+        }, 600);
+        return 'Opening booking form for you! 🏨';
+      }
+      if (/check.?in|checkout|check.?out/.test(msg)) {
+        return '🕐 Check-in: 2:00 PM | Check-out: 12:00 PM.<br>Early check-in may be available — just ask!';
+      }
+      if (/park|parking/.test(msg)) {
+        return '🚗 Yes! Free on-site parking is available for all guests.';
+      }
+      if (/amenit|facility|facilities/.test(msg)) {
+        return '✨ All rooms include:<br>• Free Wi-Fi<br>• Free Breakfast<br>• Air Conditioning<br>• Flat-screen TV<br>• 24/7 Room Service<br>• Free Parking<br>• Free Cancellation';
+      }
+      if (/hello|hi|hey|salam|assalam/.test(msg)) {
+        return 'Wa Alaikum Assalam! 😊 How can I help you today? You can ask about rooms, prices, amenities, or I can help you book!';
+      }
+      if (/thank|shukriya|thanks/.test(msg)) {
+        return "You're most welcome! 😊 We look forward to hosting you at Defence Mark Hotel. Anything else you'd like to know?";
+      }
+      return 'For anything else, please call us at <a href="tel:03001116887">0300-1116887</a> or message us on <a href="https://wa.me/923001116887" target="_blank">WhatsApp</a>! We\'re happy to help. 😊';
+    }
+
+    /* ─── SCROLL REVEAL (IntersectionObserver) ─── */
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+        if (!el.classList.contains('visible')) {
+          observer.observe(el);
+        }
+      });
+    }
+
+    initReveal();
+  </script>
+</body>
+</html>
